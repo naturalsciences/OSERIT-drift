@@ -95,6 +95,10 @@ SUBROUTINE check_ose_params
       STOP 'nearest neighbor optimised for speed not yet implemented'
   end if
 
+  if(oserit_param%iopt_grid_interp == 0 .and. oserit_param%iopt_dif_coef_v ==2)then
+      STOP 'nearest neighbor does not allow to have vertical diffusion with Kz from hydro due to unsmooth correction of the gradient'
+  end if
+
 RETURN
 
 END SUBROUTINE check_ose_params
